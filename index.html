@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Rahman | Content Creator & Lifestyle Vlogger</title>
+    <meta name="description" content="Portfolio of Riya Rahman, a Bangladeshi content creator sharing lifestyle, fashion, and travel stories.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        'cute-pink': '#FFD1DC',
+                        'cute-pink-dark': '#FFB7C5',
+                        'cute-mint': '#D1F2EB',
+                        'cute-lavender': '#E6E6FA',
+                        'cute-yellow': '#FFFACD',
+                        'cute-blue': '#E0F7FA',
+                        'brand-dark': '#4A4A4A',
+                        'brand-accent': '#FF69B4', // Hot pink for CTA
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #4A4A4A;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .blob-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            transition: all 1s ease-in-out;
+        }
+        .blob-shape:hover {
+            border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #FF69B4, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB7C5;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF69B4;
+        }
+
+        /* Phone Frame for Gallery */
+        .phone-frame {
+            border: 8px solid #333;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            background: black;
+            aspect-ratio: 9/16;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-white via-cute-pink/20 to-cute-mint/30 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 top-0" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center glass rounded-b-3xl mt-0 md:mt-4 md:rounded-3xl max-w-6xl shadow-sm">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-heading font-bold text-brand-accent tracking-wide flex items-center gap-2">
+                <i class="fa-solid fa-camera-retro text-2xl animate-wiggle"></i> Riya<span class="text-brand-dark">.vlogs</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 font-bold text-gray-600">
+                <a href="#home" class="hover:text-brand-accent transition-colors">Home</a>
+                <a href="#about" class="hover:text-brand-accent transition-colors">About</a>
+                <a href="#gallery" class="hover:text-brand-accent transition-colors">Content</a>
+                <a href="#collabs" class="hover:text-brand-accent transition-colors">Collabs</a>
+                <a href="#blog" class="hover:text-brand-accent transition-colors">Blog</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="#contact" class="hidden md:inline-block bg-brand-accent text-white px-6 py-2 rounded-full font-bold shadow-lg hover:scale-105 transition-transform hover:shadow-xl hover:bg-pink-500">
+                Let's Talk!
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-brand-dark focus:outline-none" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl rounded-b-3xl md:hidden flex-col items-center py-6 space-y-4 font-bold text-gray-600 glass border-t border-pink-100">
+            <a href="#home" onclick="toggleMobileMenu()" class="hover:text-brand-accent">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="hover:text-brand-accent">About</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="hover:text-brand-accent">Content</a>
+            <a href="#collabs" onclick="toggleMobileMenu()" class="hover:text-brand-accent">Collabs</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-brand-accent">Contact Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen pt-32 pb-20 flex items-center relative overflow-hidden">
+        <!-- Decorative Blobs -->
+        <div class="absolute top-20 left-10 w-32 h-32 bg-cute-yellow rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
+        <div class="absolute top-40 right-10 w-40 h-40 bg-cute-mint rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float-delayed"></div>
+        <div class="absolute -bottom-10 left-1/3 w-64 h-64 bg-cute-pink rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
+
+        <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <!-- Text Content -->
+            <div class="text-center lg:text-left reveal active">
+                <div class="inline-block bg-white px-4 py-2 rounded-full shadow-md text-sm font-bold text-brand-accent mb-4 animate-bounce-slow">
+                    👋 Hey, I'm Riya from Dhaka!
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-bold leading-tight text-gray-800 mb-6">
+                    Adding <span class="text-gradient">Colors</span> to <br> Everyday Life
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 font-body leading-relaxed">
+                    A digital storyteller capturing the beauty of Bangladesh, one vlog at a time. Fashion, food, and fun! 🇧🇩✨
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#gallery" class="bg-brand-accent text-white px-8 py-4 rounded-full font-bold shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i> Watch Reels
+                    </a>
+                    <a href="#contact" class="bg-white text-brand-accent border-2 border-brand-accent px-8 py-4 rounded-full font-bold shadow-md hover:bg-brand-accent hover:text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Media Kit
+                    </a>
+                </div>
+                
+                <!-- Social Stats -->
+                <div class="mt-10 flex justify-center lg:justify-start gap-8">
+                    <div class="text-center">
+                        <span class="block text-2xl font-bold text-gray-800">1.2M+</span>
+                        <span class="text-sm text-gray-500">TikTok</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-2xl font-bold text-gray-800">500k+</span>
+                        <span class="text-sm text-gray-500">Insta</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-2xl font-bold text-gray-800">850k+</span>
+                        <span class="text-sm text-gray-500">YouTube</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative reveal active delay-200 flex justify-center">
+                <!-- Main Image Wrapper -->
+                <div class="relative w-[350px] h-[350px] md:w-[450px] md:h-[450px]">
+                    <div class="absolute inset-0 bg-cute-pink rounded-full transform translate-x-4 translate-y-4"></div>
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1" 
+                         alt="Happy Bangladeshi Creator" 
+                         class="relative w-full h-full object-cover blob-shape shadow-2xl border-4 border-white z-10"
+                    >
+                    <!-- Floating Elements -->
+                    <div class="absolute top-0 right-0 bg-white p-3 rounded-2xl shadow-lg z-20 animate-float">
+                        <i class="fa-solid fa-heart text-red-500 text-2xl"></i>
+                    </div>
+                    <div class="absolute bottom-10 left-0 bg-white p-3 rounded-2xl shadow-lg z-20 animate-float-delayed">
+                        <i class="fa-brands fa-instagram text-pink-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-cute-blue/30 relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-[3rem] shadow-xl p-8 md:p-12 relative overflow-hidden reveal">
+                <!-- Background Pattern -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cute-yellow rounded-bl-full opacity-50"></div>
+                
+                <div class="grid md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-1">
+                        <img src="https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg">
+                    </div>
+                    <div class="md:col-span-2">
+                        <h2 class="text-3xl font-bold mb-4 text-brand-dark">Behind the Camera 📸</h2>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Assalamualaikum! I'm Riya. I started creating content in 2021 just for fun, and now it's my full-time passion! 
+                        </p>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            From exploring the busy streets of **Old Dhaka** to reviewing the cutest cafes in **Banani**, I love sharing the vibrant lifestyle of Bangladesh. My content focuses on positivity, student life hacks, and budget-friendly travel.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-cute-pink px-4 py-1 rounded-full text-sm font-bold text-gray-700">#Lifestyle</span>
+                            <span class="bg-cute-mint px-4 py-1 rounded-full text-sm font-bold text-gray-700">#Foodie</span>
+                            <span class="bg-cute-lavender px-4 py-1 rounded-full text-sm font-bold text-gray-700">#TravelBD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Gallery (Reels) -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold tracking-wider uppercase text-sm">Portfolio</span>
+                <h2 class="text-4xl font-bold text-brand-dark mt-2">Latest Viral Hits 🔥</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Reel Item 1 -->
+                <div class="group reveal">
+                    <div class="phone-frame shadow-2xl transform transition duration-500 group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="Reel Cover">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                            <span class="text-white font-bold text-lg"><i class="fa-solid fa-play mr-2"></i> 1.5M Views</span>
+                            <p class="text-gray-200 text-sm">Street Food in Chittagong 🌶️</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                             <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center cursor-pointer hover:bg-white/40">
+                                <i class="fa-solid fa-play text-white text-2xl"></i>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reel Item 2 -->
+                <div class="group reveal delay-100">
+                    <div class="phone-frame shadow-2xl transform transition duration-500 group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="Reel Cover">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                            <span class="text-white font-bold text-lg"><i class="fa-solid fa-play mr-2"></i> 890K Views</span>
+                            <p class="text-gray-200 text-sm">Eid Outfit GRWM ✨</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                             <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center cursor-pointer hover:bg-white/40">
+                                <i class="fa-solid fa-play text-white text-2xl"></i>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reel Item 3 -->
+                <div class="group reveal delay-200">
+                    <div class="phone-frame shadow-2xl transform transition duration-500 group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="Reel Cover">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                            <span class="text-white font-bold text-lg"><i class="fa-solid fa-play mr-2"></i> 2.1M Views</span>
+                            <p class="text-gray-200 text-sm">Study motivation hacks 📚</p>
+                        </div>
+                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                             <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center cursor-pointer hover:bg-white/40">
+                                <i class="fa-solid fa-play text-white text-2xl"></i>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reel Item 4 -->
+                <div class="group reveal delay-300">
+                    <div class="phone-frame shadow-2xl transform transition duration-500 group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdd403348?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" alt="Reel Cover">
+                        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                            <span class="text-white font-bold text-lg"><i class="fa-solid fa-play mr-2"></i> 600K Views</span>
+                            <p class="text-gray-200 text-sm">Cox's Bazar Vlog 🌊</p>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                             <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center cursor-pointer hover:bg-white/40">
+                                <i class="fa-solid fa-play text-white text-2xl"></i>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://www.youtube.com" class="inline-block text-brand-dark font-bold hover:text-brand-accent transition border-b-2 border-brand-accent pb-1">See More on YouTube <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands & Collabs -->
+    <section id="collabs" class="py-20 bg-cute-lavender/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-4xl font-bold text-brand-dark">Brands I've Worked With 🤝</h2>
+                <p class="text-gray-600 mt-2">Trusted by top local and international names</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-500 reveal">
+                <!-- Mock Logos (Using FontAwesome for demo) -->
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <i class="fa-brands fa-shopify text-5xl text-green-600 group-hover:scale-110 transition"></i>
+                    <span class="font-bold text-gray-500">ShopUp</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <i class="fa-brands fa-google text-5xl text-blue-500 group-hover:scale-110 transition"></i>
+                    <span class="font-bold text-gray-500">Google BD</span>
+                </div>
+                 <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <i class="fa-solid fa-burger text-5xl text-orange-500 group-hover:scale-110 transition"></i>
+                    <span class="font-bold text-gray-500">FoodPanda</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <i class="fa-solid fa-shirt text-5xl text-purple-600 group-hover:scale-110 transition"></i>
+                    <span class="font-bold text-gray-500">Aarong</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-pointer">
+                    <i class="fa-solid fa-plane-departure text-5xl text-cyan-600 group-hover:scale-110 transition"></i>
+                    <span class="font-bold text-gray-500">ShareTrip</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+             <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-brand-dark">How We Can Work Together ✨</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-cute-mint/20 p-8 rounded-[2rem] hover:bg-cute-mint/40 transition duration-300 reveal border border-cute-mint">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-3xl">
+                        🤳
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Brand Promotions</h3>
+                    <p class="text-gray-600">Authentic integration of your product into my daily vlogs or dedicated review videos. High engagement guaranteed!</p>
+                </div>
+                
+                 <!-- Service 2 -->
+                <div class="bg-cute-pink/20 p-8 rounded-[2rem] hover:bg-cute-pink/40 transition duration-300 reveal delay-100 border border-cute-pink">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-3xl">
+                        🎬
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">UGC Creation</h3>
+                    <p class="text-gray-600">Need content for your own social pages? I create high-quality, aesthetic short-form videos for your brand use.</p>
+                </div>
+                
+                 <!-- Service 3 -->
+                <div class="bg-cute-yellow/20 p-8 rounded-[2rem] hover:bg-cute-yellow/40 transition duration-300 reveal delay-200 border border-cute-yellow">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-6 text-3xl">
+                        🎤
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Event Hosting</h3>
+                    <p class="text-gray-600">Bringing energy and fun to your launch events, meet-and-greets, or campaigns across Dhaka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="py-20 bg-cute-pink/10">
+        <div class="container mx-auto px-6">
+            <h2 class="text-center text-4xl font-bold mb-12 reveal">Love from the Community 💌</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg reveal">
+                    <div class="flex text-yellow-400 mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Riya's energy is infectious! Our sales for the Eid collection spiked 40% after her reel. Best collab ever!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+K&background=random" alt="Avatar">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Sarah K.</p>
+                            <p class="text-xs text-gray-400">Owner, ChicBD</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg reveal delay-100">
+                    <div class="flex text-yellow-400 mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Absolutely professional. She understood the brief perfectly and the content looked stunning."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://ui-avatars.com/api/?name=Tanvir+A&background=random" alt="Avatar">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Tanvir A.</p>
+                            <p class="text-xs text-gray-400">Marketing Lead, TechBangla</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg reveal delay-200">
+                    <div class="flex text-yellow-400 mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Your study tips saved my semester appi! Love your vlogs so much."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://ui-avatars.com/api/?name=Nusrat+J&background=random" alt="Avatar">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Nusrat J.</p>
+                            <p class="text-xs text-gray-400">Subscriber</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-brand-dark mb-12 text-center reveal">Life Updates 📝</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Blog 1 -->
+                 <div class="flex flex-col md:flex-row gap-6 items-center bg-gray-50 rounded-3xl overflow-hidden hover:shadow-xl transition duration-300 reveal group">
+                    <div class="w-full md:w-1/2 h-64 overflow-hidden">
+                         <img src="https://images.unsplash.com/photo-1599818818519-79f90f23075c?auto=format&fit=crop&w=600&q=80" alt="Blog Thumb" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="w-full md:w-1/2 p-6">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-wide">Travel</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">Top 5 Cafes in Gulshan for Aesthetics</h3>
+                        <p class="text-gray-500 text-sm mb-4">Looking for the perfect Instagram spot? Here are my top picks...</p>
+                        <a href="#" class="text-brand-dark font-bold hover:text-brand-accent text-sm">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                 </div>
+                 
+                 <!-- Blog 2 -->
+                 <div class="flex flex-col md:flex-row gap-6 items-center bg-gray-50 rounded-3xl overflow-hidden hover:shadow-xl transition duration-300 reveal delay-100 group">
+                    <div class="w-full md:w-1/2 h-64 overflow-hidden">
+                         <img src="https://images.unsplash.com/photo-1550928431-ee0ec6db30d3?auto=format&fit=crop&w=600&q=80" alt="Blog Thumb" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="w-full md:w-1/2 p-6">
+                        <span class="text-brand-accent text-xs font-bold uppercase tracking-wide">Lifestyle</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">My Winter Skincare Routine</h3>
+                        <p class="text-gray-500 text-sm mb-4">How I keep my skin glowing during the dry Dhaka winter...</p>
+                        <a href="#" class="text-brand-dark font-bold hover:text-brand-accent text-sm">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-t from-cute-pink/30 to-white relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto glass rounded-[2.5rem] p-8 md:p-12 shadow-2xl reveal border border-white">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-brand-dark">Let's Create Magic! ✨</h2>
+                    <p class="text-gray-600 mt-2">For business inquiries, collaborations, or just to say hi.</p>
+                </div>
+
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="relative">
+                            <input type="text" id="name" class="w-full bg-white/50 border-2 border-transparent focus:border-brand-accent rounded-xl px-4 py-3 outline-none transition shadow-sm placeholder-gray-400" placeholder="Your Name" required>
+                        </div>
+                        <div class="relative">
+                            <input type="email" id="email" class="w-full bg-white/50 border-2 border-transparent focus:border-brand-accent rounded-xl px-4 py-3 outline-none transition shadow-sm placeholder-gray-400" placeholder="Email Address" required>
+                        </div>
+                    </div>
+                    <div>
+                         <select class="w-full bg-white/50 border-2 border-transparent focus:border-brand-accent rounded-xl px-4 py-3 outline-none transition shadow-sm text-gray-500">
+                             <option>Subject: Collaboration</option>
+                             <option>Subject: Event Invite</option>
+                             <option>Subject: Fan Mail</option>
+                         </select>
+                    </div>
+                    <div>
+                        <textarea rows="4" class="w-full bg-white/50 border-2 border-transparent focus:border-brand-accent rounded-xl px-4 py-3 outline-none transition shadow-sm placeholder-gray-400" placeholder="Tell me about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-accent text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+                        Send Message 🚀
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center">
+                    <p class="text-gray-500 text-sm mb-4">Or connect with me socially</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="https://www.instagram.com" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-pink-600 shadow-md hover:bg-pink-600 hover:text-white transition transform hover:-translate-y-1"><i class="fa-brands fa-instagram text-xl"></i></a>
+                        <a href="https://www.tiktok.com" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-black shadow-md hover:bg-black hover:text-white transition transform hover:-translate-y-1"><i class="fa-brands fa-tiktok text-xl"></i></a>
+                        <a href="https://share.google/aehXX6GxBROOHECaY" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-red-600 shadow-md hover:bg-red-600 hover:text-white transition transform hover:-translate-y-1"><i class="fa-brands fa-youtube text-xl"></i></a>
+                        <a href="https://www.facebook.com" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-600 shadow-md hover:bg-blue-600 hover:text-white transition transform hover:-translate-y-1"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-12 pb-6 border-t border-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-heading font-bold text-gray-800 mb-2">Riya.vlogs</h3>
+            <p class="text-gray-500 mb-6 text-sm">Made By <a href="https://www.facebook.com/profile.php?id=100063808086007"><u>OcaByte</u></a> with 💖 and lots of Chai in Dhaka.</p>
+            <div class="text-xs text-gray-400">
+                &copy; 2024 Riya Rahman. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Success Message -->
+    <div id="modal" class="fixed inset-0 z-[60] flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
+        <div class="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-sm mx-4 transform scale-95 transition-transform duration-300 relative z-10">
+            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Message Sent!</h3>
+            <p class="text-gray-600 mb-6">Thanks for reaching out! I'll get back to you within 24 hours. 😊</p>
+            <button onclick="closeModal()" class="bg-brand-accent text-white px-6 py-2 rounded-full font-bold shadow-md hover:bg-pink-500 transition">Awesome</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact Form Handling (Simulation)
+        const form = document.getElementById('contactForm');
+        const modal = document.getElementById('modal');
+        const modalContent = modal.querySelector('div:last-child');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Show Modal
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            
+            // Reset form
+            form.reset();
+        });
+
+        function closeModal() {
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+    </script>
+</body>
+</html>
